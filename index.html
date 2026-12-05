@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            html,
+            body {
+                overflow-x: hidden;
+            }
+
+            body {
+                min-height: 100dvh;
+                align-items: center;
+                justify-content: center;
+                margin: 0;
+                padding: clamp(10px, 3vw, 24px);
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            section {
+                display: flex;
+                justify-content: center;
+                width: 100%;
+            }
+
+            img {
+                display: block;
+                width: min(100%, 420px);
+                max-width: 100%;
+                height: auto;
+                max-height: 260px;
+                object-fit: contain;
+            }
+
+            .search-input {
+                width: min(100%, 600px);
+                min-width: 0;
+                height: 40px;
+                padding: 0 16px;
+                border-radius: 20px;
+                border: 1px solid rgb(90, 85, 85);
+                font-size: clamp(0.875rem, 2.5vw, 1rem);
+            }
+
+            .search {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: center;
+                gap: clamp(8px, 2vw, 24px);
+                margin-top: 6px;
+                width: 100%;
+                max-width: 600px;
+            }
+
+            button {
+                min-height: 32px;
+                padding: 6px 12px;
+                flex: 0 1 auto;
+                max-width: 100%;
+                border-radius: 20px;
+                border: 1px solid rgb(90, 85, 85);
+                background-color: #f4f4f4;
+                cursor: pointer;
+                font-size: clamp(0.75rem, 2.2vw, 0.9rem);
+            }
+
+            #switch-btn {
+                min-width: 64px;
+            }
+
+            @media (max-width: 360px) {
+                body {
+                    padding: 8px;
+                    gap: 10px;
+                }
+
+                .search {
+                    flex-direction: column;
+                    gap: 8px;
+                }
+
+                .search button {
+                    width: 100%;
+                    max-width: 220px;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <section>
+            <audio id="audPlay" src="sound.mp3" loop preload="auto"></audio>
+            <button id="switch-btn" type="button">ON</button>
+        </section>
+        <img src="google.jpeg" alt="Google logo">
+        <input class="search-input" type="text" placeholder="ask google">
+        <div class="search">
+            <button class="satch" type="button">create images</button>
+            <button class="satch" type="button">ask about files</button>
+            <button class="satch" type="button">search</button>
+        </div>
+        <script>
+            const audPlay = document.getElementById("audPlay");
+            const switchBtn = document.getElementById("switch-btn");
+
+            switchBtn.addEventListener("click", function () {
+                if (audPlay.paused) {
+                    audPlay.play();
+                    switchBtn.textContent = "OFF";
+                } else {
+                    audPlay.pause();
+                    switchBtn.textContent = "ON";
+                }
+            });
+        </script>
+    </body>
+
+</html>
